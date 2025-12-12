@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAWAS STORE - خدمات السوشيال ميديا</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #8b5cf6;
+            --primary-light: #ede9fe;
+            --secondary: #ec4899;
+            --secondary-light: #fce7f3;
+            --dark: #374151;
+            --light: #ffffff;
+            --gray: #6b7280;
+            --gray-light: #f9fafb;
+            --gray-border: #e5e7eb;
+            --shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            --radius: 10px;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            background: var(--light);
+            padding: 20px 0;
+            border-bottom: 1px solid var(--gray-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            animation: gentlePulse 3s infinite;
+        }
+
+        @keyframes gentlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .logo-text {
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link.active {
+            color: var(--primary);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+            animation: underlineGrow 0.3s ease;
+        }
+
+        @keyframes underlineGrow {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        /* ===== AUTH BUTTONS ===== */
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 25px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.95rem;
+        }
+
+        .btn-login {
+            background: var(--light);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-login:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        .btn-register {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--light);
+        }
+
+        .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero-section {
+            padding: 120px 0 80px;
+            background: linear-gradient(135deg, var(--gray-light) 0%, #f3f4f6 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            animation: badgeFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes badgeFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .hero-title {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeIn 1s ease 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 50px;
+            animation: fadeIn 1s ease 0.4s both;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 12px 30px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background: var(--light);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 12px 30px;
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-light);
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+            animation: statAppear 0.5s ease both;
+        }
+
+        @keyframes statAppear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stat:nth-child(1) { animation-delay: 0.5s; }
+        .stat:nth-child(2) { animation-delay: 0.6s; }
+        .stat:nth-child(3) { animation-delay: 0.7s; }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* ===== FEATURES SECTION ===== */
+        .features-section {
+            padding: 80px 0;
+            background: var(--light);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .section-description {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: var(--gray-light);
+            padding: 30px;
+            border-radius: var(--radius);
+            text-align: center;
+            transition: var(--transition);
+            animation: cardSlide 0.5s ease both;
+        }
+
+        @keyframes cardSlide {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .feature-card:nth-child(1) { animation-delay: 0.1s; }
+        .feature-card:nth-child(2) { animation-delay: 0.2s; }
+        .feature-card:nth-child(3) { animation-delay: 0.3s; }
+        .feature-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .feature-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        /* ===== SERVICES SECTION ===== */
+        .services-section {
+            padding: 80px 0;
+            background: var(--gray-light);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card {
+            background: var(--light);
+            padding: 25px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            animation: serviceFloat 0.5s ease both;
+        }
+
+        @keyframes serviceFloat {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .service-card:nth-child(1) { animation-delay: 0.1s; }
+        .service-card:nth-child(2) { animation-delay: 0.2s; }
+        .service-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .platform-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        .service-title {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .service-price {
+            color: var(--primary);
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin: 15px 0;
+        }
+
+        .service-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .btn-service {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-service:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* ===== STEPS SECTION ===== */
+        .steps-section {
+            padding: 80px 0;
+            background: var(--light);
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 25px;
+            position: relative;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin: 0 auto 15px;
+        }
+
+        .step-title {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        /* ===== CTA SECTION ===== */
+        .cta-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--secondary-light) 100%);
+            text-align: center;
+        }
+
+        .cta-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-col {
+            animation: fadeIn 1s ease;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .footer-description {
+            color: #9ca3af;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-title {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-links li {
+            list-style: none;
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-right: 5px;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .payment-method {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 6px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #9ca3af;
+        }
+
+        /* ===== MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: modalFade 0.3s ease;
+        }
+
+        @keyframes modalFade {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: var(--light);
+            padding: 30px;
+            border-radius: var(--radius);
+            max-width: 400px;
+            width: 90%;
+            animation: modalSlide 0.3s ease;
+        }
+
+        @keyframes modalSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            color: var(--dark);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            color: var(--gray);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--dark);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .steps-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                flex-direction: column;
+                background: var(--light);
+                width: 100%;
+                padding: 20px;
+                box-shadow: var(--shadow);
+                transition: 0.3s;
+                z-index: 100;
+            }
+            
+            .nav-menu.active {
+                right: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .steps-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .auth-buttons {
+                display: none;
+            }
+            
+            .hero-stats {
+                gap: 30px;
+            }
+            
+            .stat-number {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* ===== ANIMATION UTILITIES ===== */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div class="logo-text">HAWAS STORE</div>
+            </a>
+
+            <div class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link active">الرئيسية</a>
+                <a href="#features" class="nav-link">المميزات</a>
+                <a href="#services" class="nav-link">الخدمات</a>
+                <a href="#steps" class="nav-link">كيفية الاستخدام</a>
+            </div>
+
+            <div class="auth-buttons">
+                <button class="btn btn-login" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    تسجيل الدخول
+                </button>
+                <button class="btn btn-register" id="registerBtn">
+                    <i class="fas fa-user-plus"></i>
+                    إنشاء حساب
+                </button>
+            </div>
+
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="container hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-star"></i>
+                #1 في خدمات السوشيال ميديا
+            </div>
+            <h1 class="hero-title">
+                جميع خدمات 
+                <span class="gradient-text">السوشيال ميديا</span>
+                في مكان واحد
+            </h1>
+            <p class="hero-description">
+                نوفر أفضل خدمات وسائل التواصل الاجتماعي بأسعار منافسة وسرعة تنفيذ عالية. ابدأ الآن واعزز وجودك الرقمي.
+            </p>
+            
+            <div class="hero-buttons">
+                <button class="btn btn-primary" id="heroRegisterBtn">
+                    <span>ابدأ الآن</span>
+                    <i class="fas fa-rocket"></i>
+                </button>
+                <a href="#services" class="btn btn-secondary">
+                    <span>استعرض الخدمات</span>
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+            </div>
+            
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-number">+10,000</div>
+                    <div class="stat-label">عميل راضي</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">99.8%</div>
+                    <div class="stat-label">سرعة التنفيذ</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">دعم فني</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">لماذا تختارنا؟</h2>
+                <p class="section-description">
+                    نقدم مميزات فريدة تجعل تجربتك معنا الأفضل
+                </p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="feature-title">سرعة التنفيذ</h3>
+                    <p>خدمات سريعة تبدأ خلال دقائق من الطلب</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="feature-title">آمن 100%</h3>
+                    <p>خدمات آمنة لا تؤثر على حساباتك</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3 class="feature-title">دعم فني متواصل</h3>
+                    <p>فريق دعم متاح على مدار الساعة</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-tags"></i>
+                    </div>
+                    <h3 class="feature-title">أسعار منافسة</h3>
+                    <p>أفضل الأسعار مع أعلى جودة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">خدماتنا المميزة</h2>
+                <p class="section-description">
+                    اختر من بين أفضل الخدمات المتاحة
+                </p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="platform-icon">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                        <div>
+                            <h3 class="service-title">متابعين انستقرام</h3>
+                            <p>متابعين حقيقيين ونشطين</p>
+                        </div>
+                    </div>
+                    <div class="service-price">$0.90 <small>/ 1000</small></div>
+                    <div class="service-meta">
+                        <span><i class="fas fa-bolt"></i> سريع</span>
+                        <span><i class="fas fa-filter"></i> 100-10K</span>
+                    </div>
+                    <button class="btn-service">
+                        <i class="fas fa-shopping-cart"></i>
+                        طلب الآن
+                    </button>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="platform-icon">
+                            <i class="fab fa-tiktok"></i>
+                        </div>
+                        <div>
+                            <h3 class="service-title">متابعين تيك توك</h3>
+                            <p>زيادة متابعين نشطين</p>
+                        </div>
+                    </div>
+                    <div class="service-price">$1.20 <small>/ 1000</small></div>
+                    <div class="service-meta">
+                        <span><i class="fas fa-bolt"></i> متوسط</span>
+                        <span><i class="fas fa-filter"></i> 100-5K</span>
+                    </div>
+                    <button class="btn-service">
+                        <i class="fas fa-shopping-cart"></i>
+                        طلب الآن
+                    </button>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="platform-icon">
+                            <i class="fab fa-youtube"></i>
+                        </div>
+                        <div>
+                            <h3 class="service-title">مشاهدات يوتيوب</h3>
+                            <p>مشاهدات حقيقية للفيديوهات</p>
+                        </div>
+                    </div>
+                    <div class="service-price">$1.50 <small>/ 1000</small></div>
+                    <div class="service-meta">
+                        <span><i class="fas fa-bolt"></i> فوري</span>
+                        <span><i class="fas fa-filter"></i> 1K-100K</span>
+                    </div>
+                    <button class="btn-service">
+                        <i class="fas fa-shopping-cart"></i>
+                        طلب الآن
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Steps Section -->
+    <section class="steps-section" id="steps">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">كيفية الاستخدام</h2>
+                <p class="section-description">
+                    عملية بسيطة ومباشرة للحصول على خدماتنا
+                </p>
+            </div>
+            
+            <div class="steps-container">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">أنشئ حساب</h3>
+                    <p>سجل حساب جديد بسرعة</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">أضف رصيد</h3>
+                    <p>اشحن رصيدك بسهولة</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">اختر خدمة</h3>
+                    <p>تصفح واختر ما يناسبك</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3 class="step-title">استلم طلبك</h3>
+                    <p>استلم الخدمة خلال دقائق</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="cta-title">جاهز للبدء؟</h2>
+            <p>انضم إلى آلاف العملاء الراضين عن خدماتنا</p>
+            
+            <div class="cta-buttons">
+                <button class="btn btn-primary" id="ctaRegisterBtn">
+                    <span>إنشاء حساب جديد</span>
+                    <i class="fas fa-user-plus"></i>
+                </button>
+                <button class="btn btn-secondary" id="ctaLoginBtn">
+                    <span>تسجيل الدخول</span>
+                    <i class="fas fa-sign-in-alt"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-bolt"></i>
+                        <span>HAWAS STORE</span>
+                    </div>
+                    <p class="footer-description">
+                        منصة متكاملة لجميع خدمات السوشيال ميديا بأسعار منافسة وجودة عالية.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4 class="footer-title">روابط سريعة</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#features">المميزات</a></li>
+                        <li><a href="#services">الخدمات</a></li>
+                        <li><a href="#steps">كيفية الاستخدام</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4 class="footer-title">طرق الدفع</h4>
+                    <div class="payment-methods">
+                        <div class="payment-method">
+                            <i class="fas fa-mobile-alt"></i>
+                            <span>بريدي موب</span>
+                        </div>
+                        <div class="payment-method">
+                            <i class="fas fa-credit-card"></i>
+                            <span>فليكسي</span>
+                        </div>
+                        <div class="payment-method">
+                            <i class="fas fa-robot"></i>
+                            <span>بينانص</span>
+                        </div>
+                        <div class="payment-method">
+                            <i class="fas fa-bolt"></i>
+                            <span>ريدوت</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>©  HAWAS STORE. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">تسجيل الدخول</h3>
+                <button class="modal-close" id="closeLoginModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 8px; font-weight: 500;">اسم المستخدم أو البريد</label>
+                <input type="text" id="modalUsername" placeholder="أدخل اسم المستخدم أو البريد" 
+                       style="width: 100%; padding: 12px; border: 1px solid var(--gray-border); border-radius: var(--radius); font-size: 1rem;">
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 8px; font-weight: 500;">كلمة المرور</label>
+                <input type="password" id="modalPassword" placeholder="أدخل كلمة المرور" 
+                       style="width: 100%; padding: 12px; border: 1px solid var(--gray-border); border-radius: var(--radius); font-size: 1rem;">
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                <label style="display: flex; align-items: center; gap: 8px;">
+                    <input type="checkbox">
+                    <span>تذكرني</span>
+                </label>
+                <a href="#" style="color: var(--primary); text-decoration: none; font-size: 0.9rem;">نسيت كلمة المرور؟</a>
+            </div>
+            
+            <button id="modalLoginBtn" 
+                    style="width: 100%; padding: 12px; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); color: white; border: none; border-radius: var(--radius); font-weight: 600; cursor: pointer; margin-bottom: 15px;">
+                <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+            </button>
+            
+            <div style="text-align: center; color: var(--gray); font-size: 0.9rem;">
+                ليس لديك حساب؟ <a href="#" id="switchToRegisterModal" style="color: var(--primary); font-weight: 600;">سجل الآن</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">إنشاء حساب جديد</h3>
+                <button class="modal-close" id="closeRegisterModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 8px; font-weight: 500;">البريد الإلكتروني</label>
+                <input type="email" id="modalEmail" placeholder="أدخل بريدك الإلكتروني" 
+                       style="width: 100%; padding: 12px; border: 1px solid var(--gray-border); border-radius: var(--radius); font-size: 1rem;">
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 8px; font-weight: 500;">اسم المستخدم</label>
+                <input type="text" id="modalUsernameReg" placeholder="اختر اسم مستخدم" 
+                       style="width: 100%; padding: 12px; border: 1px solid var(--gray-border); border-radius: var(--radius); font-size: 1rem;">
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 8px; font-weight: 500;">كلمة المرور</label>
+                <input type="password" id="modalPasswordReg" placeholder="اختر كلمة مرور قوية" 
+                       style="width: 100%; padding: 12px; border: 1px solid var(--gray-border); border-radius: var(--radius); font-size: 1rem;">
+            </div>
+            
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 25px;">
+                <input type="checkbox" id="modalTerms">
+                <label for="modalTerms" style="font-size: 0.9rem;">
+                    أوافق على الشروط والأحكام
+                </label>
+            </div>
+            
+            <button id="modalRegisterBtn" 
+                    style="width: 100%; padding: 12px; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); color: white; border: none; border-radius: var(--radius); font-weight: 600; cursor: pointer; margin-bottom: 15px;">
+                <i class="fas fa-user-plus"></i> إنشاء حساب
+            </button>
+            
+            <div style="text-align: center; color: var(--gray); font-size: 0.9rem;">
+                لديك حساب بالفعل؟ <a href="#" id="switchToLoginModal" style="color: var(--primary); font-weight: 600;">سجل الدخول</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== MOBILE MENU TOGGLE =====
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            menuToggle.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // ===== MODAL FUNCTIONS =====
+        const loginModal = document.getElementById('loginModal');
+        const registerModal = document.getElementById('registerModal');
+        const loginBtn = document.getElementById('loginBtn');
+        const registerBtn = document.getElementById('registerBtn');
+        const heroRegisterBtn = document.getElementById('heroRegisterBtn');
+        const ctaRegisterBtn = document.getElementById('ctaRegisterBtn');
+        const ctaLoginBtn = document.getElementById('ctaLoginBtn');
+        const closeLoginModal = document.getElementById('closeLoginModal');
+        const closeRegisterModal = document.getElementById('closeRegisterModal');
+        const switchToRegisterModal = document.getElementById('switchToRegisterModal');
+        const switchToLoginModal = document.getElementById('switchToLoginModal');
+
+        // Open Login Modal
+        function openLoginModal() {
+            loginModal.style.display = 'flex';
+            registerModal.style.display = 'none';
+        }
+
+        // Open Register Modal
+        function openRegisterModal() {
+            registerModal.style.display = 'flex';
+            loginModal.style.display = 'none';
+        }
+
+        // Close Modal
+        function closeModal(modal) {
+            modal.style.display = 'none';
+        }
+
+        // Event Listeners
+        loginBtn.addEventListener('click', openLoginModal);
+        heroRegisterBtn.addEventListener('click', openRegisterModal);
+        ctaRegisterBtn.addEventListener('click', openRegisterModal);
+        ctaLoginBtn.addEventListener('click', openLoginModal);
+        registerBtn.addEventListener('click', openRegisterModal);
+
+        closeLoginModal.addEventListener('click', () => closeModal(loginModal));
+        closeRegisterModal.addEventListener('click', () => closeModal(registerModal));
+
+        switchToRegisterModal.addEventListener('click', (e) => {
+            e.preventDefault();
+            openRegisterModal();
+        });
+
+        switchToLoginModal.addEventListener('click', (e) => {
+            e.preventDefault();
+            openLoginModal();
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === loginModal) closeModal(loginModal);
+            if (e.target === registerModal) closeModal(registerModal);
+        });
+
+        // ===== FORM SUBMISSION =====
+        document.getElementById('modalLoginBtn').addEventListener('click', () => {
+            const username = document.getElementById('modalUsername').value;
+            const password = document.getElementById('modalPassword').value;
+            
+            if (!username || !password) {
+                alert('يرجى ملء جميع الحقول');
+                return;
+            }
+            
+            // Simulate login
+            alert(`مرحباً ${username}! جاري تسجيل الدخول...`);
+            closeModal(loginModal);
+            
+            // In real app: window.location.href = 'dashboard.html';
+        });
+
+        document.getElementById('modalRegisterBtn').addEventListener('click', () => {
+            const email = document.getElementById('modalEmail').value;
+            const username = document.getElementById('modalUsernameReg').value;
+            const password = document.getElementById('modalPasswordReg').value;
+            const terms = document.getElementById('modalTerms').checked;
+            
+            if (!email || !username || !password) {
+                alert('يرجى ملء جميع الحقول');
+                return;
+            }
+            
+            if (!terms) {
+                alert('يجب الموافقة على الشروط والأحكام');
+                return;
+            }
+            
+            // Simulate registration
+            alert(`تم إنشاء حساب جديد بنجاح!\nاسم المستخدم: ${username}`);
+            closeModal(registerModal);
+        });
+
+        // ===== SERVICE BUTTONS =====
+        document.querySelectorAll('.btn-service').forEach(btn => {
+            btn.addEventListener('click', () => {
+                openLoginModal();
+                setTimeout(() => {
+                    alert('يرجى تسجيل الدخول للبدء في الطلب');
+                }, 300);
+            });
+        });
+
+        // ===== NAV ACTIVE STATE =====
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    
+                    // Close mobile menu if open
+                    navMenu.classList.remove('active');
+                    menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                    
+                    // Update active link
+                    document.querySelectorAll('.nav-link').forEach(l => {
+                        l.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // Scroll to section
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        window.scrollTo({
+                            top: target.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        // ===== SMOOTH SCROLL FOR ANCHOR LINKS =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                
+                if (href === '#' || href === '#home') return;
+                
+                e.preventDefault();
+                const target = document.querySelector(href);
+                
+                if (target) {
+                    // Close mobile menu if open
+                    navMenu.classList.remove('active');
+                    menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                    
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ===== ANIMATION ON SCROLL =====
+        function checkScroll() {
+            const elements = document.querySelectorAll('.feature-card, .service-card, .step-card');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 50) {
+                    element.classList.add('animated');
+                }
+            });
+        }
+
+        // Initial check
+        checkScroll();
+
+        // Check on scroll
+        window.addEventListener('scroll', checkScroll);
+
+        // ===== KEYBOARD SHORTCUTS =====
+        document.addEventListener('keydown', (e) => {
+            // L for login
+            if (e.key === 'l' && !e.ctrlKey) {
+                e.preventDefault();
+                openLoginModal();
+            }
+            
+            // R for register
+            if (e.key === 'r' && !e.ctrlKey) {
+                e.preventDefault();
+                openRegisterModal();
+            }
+            
+            // Escape to close modals
+            if (e.key === 'Escape') {
+                closeModal(loginModal);
+                closeModal(registerModal);
+            }
+        });
+
+        // ===== FORM INPUT EFFECTS =====
+        const inputs = document.querySelectorAll('input[type="text"], input[type="email"], input[type="password"]');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.style.borderColor = 'var(--primary)';
+                this.style.boxShadow = '0 0 0 2px rgba(139, 92, 246, 0.1)';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.style.borderColor = 'var(--gray-border)';
+                this.style.boxShadow = 'none';
+            });
+        });
+
+        // ===== AUTO UPDATE STATS (Simulation) =====
+        const statNumbers = document.querySelectorAll('.stat-number');
+        const originalValues = ['+10,000', '99.8%', '24/7'];
+        let count = 0;
+
+        setInterval(() => {
+            count++;
+            statNumbers[0].textContent = `+${10_000 + count * 10}`;
+            statNumbers[0].style.color = count % 2 === 0 ? 'var(--primary)' : 'var(--secondary)';
+            
+            if (count % 10 === 0) {
+                statNumbers.forEach((stat, index) => {
+                    stat.textContent = originalValues[index];
+                    stat.style.color = 'var(--primary)';
+                });
+                count = 0;
+            }
+        }, 3000);
+
+        // ===== SIMPLE VISUAL EFFECTS =====
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('mousedown', function() {
+                this.style.transform = 'scale(0.98)';
+            });
+            
+            button.addEventListener('mouseup', function() {
+                this.style.transform = '';
+            });
+            
+            button.addEventListener('mouseleave', function() {
+                this.style.transform = '';
+            });
+        });
+    </script>
+</body>
+</html>
